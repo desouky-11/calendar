@@ -1,20 +1,25 @@
 const firstYear = 2026;
 const currentYear = new Date().getFullYear();
-const lastYear = Math.max(firstYear, currentYear);
+const resultYears = [2026, 2027];
 const yearSelect = document.getElementById('yearSelect');
 const downloadLink = document.getElementById('downloadLink');
 const fallbackDownloadLink = document.getElementById('fallbackDownloadLink');
 const pdfViewer = document.getElementById('pdfViewer');
 const pdfContainer = document.getElementById('pdfContainer');
 
-for (let year = firstYear; year <= lastYear; year++) {
+const years = new Set(resultYears);
+if (currentYear >= firstYear) {
+    years.add(currentYear);
+}
+
+for (const year of [...years].filter(year => year >= firstYear).sort((a, b) => a - b)) {
     const option = document.createElement('option');
     option.value = year;
     option.textContent = year;
     yearSelect.appendChild(option);
 }
 
-yearSelect.value = String(lastYear);
+yearSelect.value = String(Math.max(firstYear, currentYear));
 
 function updatePDFLinks() {
     const pdfPath = `calendar/${yearSelect.value}.pdf`;
